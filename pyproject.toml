@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "prompt-distill"
+version = "0.1.0"
+description = "Thinking Framework Distillation Engine — extract structured thinking patterns from expert knowledge"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "PromptDistill Contributors" },
+]
+keywords = [
+    "prompt-engineering",
+    "thinking-framework",
+    "mental-models",
+    "distillation",
+    "ai",
+    "knowledge-extraction",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+prompt-distill = "prompt_distill.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/prompt-distill/prompt-distill"
+Repository = "https://github.com/prompt-distill/prompt-distill"
+Issues = "https://github.com/prompt-distill/prompt-distill/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/prompt_distill"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
